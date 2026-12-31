@@ -1,0 +1,16 @@
+project_id = "school-erp"
+
+[auth]
+enable_signup = false
+minimum_password_length = 8
+
+# The functions check the caller themselves (and the database checks again), so the
+# platform's legacy-key JWT check is off. This is required with publishable keys.
+[functions.create-user]
+verify_jwt = false
+[functions.update-user-status]
+verify_jwt = false
+[functions.process-fee-payment]
+verify_jwt = false
+[functions.process-salary-payment]
+verify_jwt = false
